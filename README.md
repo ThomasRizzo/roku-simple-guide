@@ -49,10 +49,10 @@ Edit `config/channels.json`:
 
 ```bash
 # Build dist/roku-simple-guide.zip (auto-generates PNG assets if missing)
-./scripts/package.sh
+bash scripts/package.sh
 
 # Build and sideload to your Roku TV over Wi-Fi
-ROKU_IP=192.168.1.42 ROKU_PASS=yourdevpass ./scripts/deploy.sh
+ROKU_IP=192.168.1.42 ROKU_PASS=yourdevpass bash scripts/deploy.sh
 ```
 
 ## 4. Keep it installed automatically (cron watchdog)
@@ -62,7 +62,7 @@ Locally sideloaded channels do not have a 120-day expiration, but a factory rese
 Example crontab entry (runs daily at 4:15 AM):
 
 ```cron
-15 4 * * * ROKU_IP=192.168.1.42 ROKU_PASS=yourdevpass /path/to/roku-simple-guide/scripts/ensure-installed.sh >> /tmp/roku-guide-watchdog.log 2>&1
+15 4 * * * ROKU_IP=192.168.1.42 ROKU_PASS=yourdevpass bash /path/to/roku-simple-guide/scripts/ensure-installed.sh >> /tmp/roku-guide-watchdog.log 2>&1
 ```
 
 ## Validation

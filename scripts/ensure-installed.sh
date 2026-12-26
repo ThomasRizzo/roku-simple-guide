@@ -4,7 +4,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 if [[ -z "${ROKU_IP:-}" || -z "${ROKU_PASS:-}" ]]; then
-  echo "Usage: ROKU_IP=192.168.1.42 ROKU_PASS=yourdevpass $0" >&2
+  echo "Usage: ROKU_IP=192.168.1.42 ROKU_PASS=yourdevpass bash $0" >&2
   exit 1
 fi
 
@@ -19,4 +19,4 @@ if echo "$APPS_XML" | grep -q 'id="dev"'; then
 fi
 
 echo "Sideloaded dev channel not found on $ROKU_IP; re-deploying..."
-"$SCRIPT_DIR/deploy.sh"
+bash "$SCRIPT_DIR/deploy.sh"

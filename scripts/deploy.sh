@@ -6,11 +6,11 @@ ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 ZIP_PATH="$ROOT_DIR/dist/roku-simple-guide.zip"
 
 if [[ -z "${ROKU_IP:-}" || -z "${ROKU_PASS:-}" ]]; then
-  echo "Usage: ROKU_IP=192.168.1.42 ROKU_PASS=yourdevpass $0" >&2
+  echo "Usage: ROKU_IP=192.168.1.42 ROKU_PASS=yourdevpass bash $0" >&2
   exit 1
 fi
 
-"$SCRIPT_DIR/package.sh"
+bash "$SCRIPT_DIR/package.sh"
 
 echo "Sideloading $ZIP_PATH to http://$ROKU_IP/plugin_install ..."
 RESPONSE="$(curl -sS --max-time 30 --digest -u "rokudev:$ROKU_PASS" \
