@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ChannelItem" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onItemContentChanged" />
+        <field id="focusPercent" type="float" onChange="onFocusChanged" />
+        <field id="itemHasFocus" type="boolean" onChange="onFocusChanged" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/ChannelItem.brs" />
+
+    <children>
+        <!-- Outer focus border -->
+        <Rectangle
+            id="cardBorder"
+            width="1720"
+            height="152"
+            color="#2b3d5c" />
+
+        <!-- Inner card surface -->
+        <Rectangle
+            id="cardBg"
+            translation="[6, 6]"
+            width="1708"
+            height="140"
+            color="#162238" />
+
+        <!-- Channel number badge -->
+        <Rectangle
+            id="badgeBg"
+            translation="[24, 24]"
+            width="180"
+            height="104"
+            color="#243656" />
+
+        <Label
+            id="numberLabel"
+            translation="[24, 24]"
+            width="180"
+            height="104"
+            horizAlign="center"
+            vertAlign="center"
+            font="font:LargeBoldSystemFont"
+            color="#f8fafc"
+            text="" />
+
+        <!-- Channel name & subtitle -->
+        <Label
+            id="nameLabel"
+            translation="[236, 24]"
+            width="1160"
+            height="60"
+            vertAlign="center"
+            font="font:LargeBoldSystemFont"
+            color="#f8fafc"
+            text="" />
+
+        <Label
+            id="subtitleLabel"
+            translation="[236, 86]"
+            width="1160"
+            height="44"
+            vertAlign="center"
+            font="font:MediumSystemFont"
+            color="#cbd5e1"
+            text="" />
+
+        <!-- Focused action pill -->
+        <Rectangle
+            id="actionPill"
+            translation="[1430, 42]"
+            width="250"
+            height="68"
+            color="#facc15"
+            visible="false" />
+
+        <Label
+            id="actionLabel"
+            translation="[1430, 42]"
+            width="250"
+            height="68"
+            horizAlign="center"
+            vertAlign="center"
+            font="font:MediumBoldSystemFont"
+            color="#0b1220"
+            text="PRESS OK"
+            visible="false" />
+    </children>
+</component>
