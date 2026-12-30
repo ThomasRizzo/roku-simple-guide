@@ -26,7 +26,6 @@ BG = (11, 18, 32)       # #0b1220
 CARD = (22, 34, 56)     # #162238
 ACCENT = (250, 204, 21) # #facc15
 WHITE = (248, 250, 252) # #f8fafc
-MUTED = (203, 213, 225) # #cbd5e1
 
 
 def _write_png_stdlib(path: Path, width: int, height: int, kind: str) -> None:
@@ -81,6 +80,7 @@ def _load_font(size: int):
     from PIL import ImageFont
 
     candidates = [
+        "/usr/share/fonts/noto/NotoSans-Bold.ttf",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
         "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
         "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
@@ -97,6 +97,22 @@ def _write_png_pillow(path: Path, width: int, height: int, kind: str) -> None:
     img = Image.new("RGB", (width, height), BG)
     draw = ImageDraw.Draw(img)
 
+    if kind == "splash":
+        size = max(120, int(height * 0.7))
+        font_tv = _load_font(size)
+        for _ in range(6):
+            bbox = font_tv.getbbox("TV")
+            text_w = max(1, bbox[2] - bbox[0])
+            text_h = max(1, bbox[3] - bbox[1])
+            scale = min((height * 0.84) / text_h, (width * 0.92) / text_w)
+            if 0.98 <= scale <= 1.02:
+                break
+            size = max(80, int(size * scale))
+            font_tv = _load_font(size)
+        draw.text((width // 2, height // 2), "TV", fill=ACCENT, font=font_tv, anchor="mm")
+        img.save(path, format="PNG", optimize=True)
+        return
+
     pad_x = max(14, width // 14)
     pad_y = max(14, height // 12)
     border = max(4, min(width, height) // 48)
@@ -110,37 +126,20 @@ def _write_png_pillow(path: Path, width: int, height: int, kind: str) -> None:
         width=border,
     )
 
-    if kind == "poster":
-        badge_w = int(width * 0.34)
-        badge_h = int(height * 0.28)
-        bx0 = (width - badge_w) // 2
-        by0 = int(height * 0.20)
-        draw.rounded_rectangle(
-            [bx0, by0, bx0 + badge_w, by0 + badge_h],
-            radius=max(6, radius // 2),
-            fill=ACCENT,
-        )
-        font_badge = _load_font(max(18, int(height * 0.16)))
-        font_title = _load_font(max(16, int(height * 0.13)))
-        draw.text((width // 2, by0 + badge_h // 2), "TV", fill=BG, font=font_badge, anchor="mm")
-        draw.text((width // 2, int(height * 0.64)), "SIMPLE", fill=WHITE, font=font_title, anchor="mm")
-        draw.text((width // 2, int(height * 0.79)), "GUIDE", fill=ACCENT, font=font_title, anchor="mm")
-    else:
-        badge_w = int(width * 0.16)
-        badge_h = int(height * 0.16)
-        bx0 = (width - badge_w) // 2
-        by0 = int(height * 0.22)
-        draw.rounded_rectangle(
-            [bx0, by0, bx0 + badge_w, by0 + badge_h],
-            radius=max(12, radius // 2),
-            fill=ACCENT,
-        )
-        font_badge = _load_font(max(36, int(height * 0.085)))
-        font_title = _load_font(max(44, int(height * 0.095)))
-        font_sub = _load_font(max(24, int(height * 0.042)))
-        draw.text((width // 2, by0 + badge_h // 2), "TV", fill=BG, font=font_badge, anchor="mm")
-        draw.text((width // 2, int(height * 0.53)), "Simple TV Guide", fill=WHITE, font=font_title, anchor="mm")
-        draw.text((width // 2, int(height * 0.68)), "Loading your channels...", fill=MUTED, font=font_sub, anchor="mm")
+    badge_w = int(width * 0.34)
+    badge_h = int(height * 0.28)
+    bx0 = (width - badge_w) // 2
+    by0 = int(height * 0.20)
+    draw.rounded_rectangle(
+        [bx0, by0, bx0 + badge_w, by0 + badge_h],
+        radius=max(6, radius // 2),
+        fill=ACCENT,
+    )
+    font_badge = _load_font(max(18, int(height * 0.16)))
+    font_title = _load_font(max(16, int(height * 0.13)))
+    draw.text((width // 2, by0 + badge_h // 2), "TV", fill=BG, font=font_badge, anchor="mm")
+    draw.text((width // 2, int(height * 0.64)), "SIMPLE", fill=WHITE, font=font_title, anchor="mm")
+    draw.text((width // 2, int(height * 0.79)), "GUIDE", fill=ACCENT, font=font_title, anchor="mm")
 
     img.save(path, format="PNG", optimize=True)
 

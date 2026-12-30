@@ -11,9 +11,22 @@ sub init()
 end sub
 
 sub onItemContentChanged()
+    if m.observedItem <> invalid
+        m.observedItem.unobserveField("description")
+        m.observedItem = invalid
+    end if
+
     item = m.top.itemContent
     if item = invalid then return
 
+    m.observedItem = item
+    item.observeField("description", "applyItemText")
+    applyItemText()
+end sub
+
+sub applyItemText()
+    item = m.top.itemContent
+    if item = invalid then return
     m.numberLabel.text = item.channelNumber
     m.nameLabel.text = item.title
     m.subtitleLabel.text = item.description

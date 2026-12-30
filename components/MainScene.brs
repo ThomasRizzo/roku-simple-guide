@@ -8,11 +8,15 @@ sub init()
     m.bridgeUrl = ""
     m.channels = []
     m.tuneTask = invalid
+    m.programTask = invalid
 
     m.channelList.observeField("itemSelected", "onChannelSelected")
     m.videoPlayer.observeField("state", "onVideoStateChanged")
+    m.programTimer = m.top.findNode("programTimer")
+    m.programTimer.observeField("fire", "refreshPrograms")
 
     loadConfig()
+    m.programTimer.control = "start"
     m.channelList.setFocus(true)
 end sub
 
@@ -83,6 +87,38 @@ sub loadConfig()
     else
         setStatus("Press OK to watch  (" + Str(m.channels.Count()).Trim() + " channels ready)", "#facc15")
     end if
+    refreshPrograms()
+end sub
+
+sub refreshPrograms()
+    if m.bridgeUrl = "" then return
+    if m.programTask <> invalid and m.programTask.state = "run"
+        return
+    end if
+
+    m.programTask = CreateObject("roSGNode", "ProgramsTask")
+    m.programTask.bridgeUrl = m.bridgeUrl
+    m.programTask.observeField("ok", "onPrograms")
+    m.programTask.control = "RUN"
+end sub
+
+sub onPrograms()
+    if m.programTask = invalid or m.programTask.ok <> true then return
+    programs = m.programTask.programs
+    if programs = invalid then return
+    content = m.channelList.content
+    if content = invalid then return
+
+    for i = 0 to content.getChildCount() - 1
+        node = content.getChild(i)
+        num = node.channelNumber
+        if num <> invalid and programs.DoesExist(num)
+            line = programs[num]
+            if line <> invalid and line <> ""
+                node.description = line
+            end if
+        end if
+    end for
 end sub
 
 sub updateInfoText()

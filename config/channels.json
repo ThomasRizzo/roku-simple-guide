@@ -1,35 +1,55 @@
 {
-  "bridgeUrl": "http://192.168.1.50:8080",
+  "bridgeUrl": "http://10.0.0.178:8080",
   "channels": [
     {
-      "number": "52",
-      "name": "PBS",
-      "subtitle": "Live TV - Public Television (2.1)"
+      "number": "1",
+      "name": "ABC News",
+      "subtitle": "Live"
+    },
+    {
+      "number": "2",
+      "name": "CBS News",
+      "subtitle": "Live"
+    },
+    {
+      "number": "3",
+      "name": "NBC News",
+      "subtitle": "Live"
     },
     {
       "number": "4",
-      "name": "CBS",
-      "subtitle": "Live TV - Local News & Primetime (4.1)"
+      "name": "FOX News",
+      "subtitle": "LiveNOW from FOX"
     },
     {
       "number": "5",
-      "name": "ABC",
-      "subtitle": "Live TV - Local News & Primetime (5.1)"
+      "name": "CNN Headlines",
+      "subtitle": "Live"
+    },
+    {
+      "number": "6",
+      "name": "Boston 25 News",
+      "subtitle": "Live"
     },
     {
       "number": "7",
-      "name": "NBC",
-      "subtitle": "Live TV - Local News & Primetime (7.1)"
+      "name": "NBC 10 Boston",
+      "subtitle": "Live"
     },
     {
-      "number": "25",
-      "name": "FOX",
-      "subtitle": "Live TV - Local News & Sports (25.1)"
+      "number": "8",
+      "name": "CBS News Boston",
+      "subtitle": "Live"
     },
     {
-      "number": "99",
-      "name": "PBS App",
-      "subtitle": "Streaming App - On-Demand PBS Shows"
+      "number": "9",
+      "name": "FOX Weather",
+      "subtitle": "Live"
+    },
+    {
+      "number": "10",
+      "name": "PBS",
+      "subtitle": "PBS Retro"
     }
   ]
 }

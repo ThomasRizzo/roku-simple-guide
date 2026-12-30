@@ -64,6 +64,8 @@
             text="Use Up and Down arrows, then press OK to watch" />
 
         <!-- Large vertical channel list -->
+        <Timer id="programTimer" repeat="true" duration="60" />
+
         <MarkupList
             id="channelList"
             translation="[100, 268]"
